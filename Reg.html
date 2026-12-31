@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Registration Form</title>
+    <link rel="stylesheet" href="Reg.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <h1>Registration Form</h1>
+
+    <div class="Student">
+
+        <form id="regForm" onsubmit="return checkPassword()">
+
+            First Name:
+            <input type="text" name="firstname" placeholder="Enter First Name" required>
+            <br><br>
+
+            Last Name:
+            <input type="text" name="lastname" placeholder="Enter Last Name" required>
+            <br><br>
+
+            Email:
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <br><br>
+
+            Password:
+            <input type="password" id="password" placeholder="Enter Password" required>
+            <br><br>
+
+            Re-type Password:
+            <input type="password" id="repassword" placeholder="Re-type Password" required>
+            <br><br>
+
+            Gender:
+            <input type="radio" name="gender" value="Male" required>Male
+            <input type="radio" name="gender" value="Female">Female
+            <input type="radio" name="gender" value="Others">Others
+            <br><br>
+
+            Country:
+            <select name="country" required>
+                <option value="">Select Country</option>
+                <option>India</option>
+                <option>USA</option>
+                <option>UK</option>
+                <option>Canada</option>
+                <option>Australia</option>
+                <option>Japan</option>
+            </select>
+            <br><br>
+
+            <input type="checkbox" id="terms" required>
+            I agree to Terms and Conditions
+            <br><br>
+
+            <input type="checkbox" name="newsletter">
+            I want to receive the Newsletter
+            <br><br>
+
+            <button type="submit">Register</button>
+            <input type="reset" value="Cancel">
+
+        </form>
+
+    </div>
+
+    <script>
+        function checkPassword() {
+            var p1 = document.getElementById("password").value;
+            var p2 = document.getElementById("repassword").value;
+
+            if (p1 !== p2) {
+                alert("Passwords do not match!");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return false;
+        }
+    </script>
+
+</body>
+</html>
